@@ -4,6 +4,7 @@
 
 #include <memory>
 
+// Runs a local TCP server and several clients to demonstrate callback-based I/O.
 int main(int, char **) {
   using namespace Common;
 
@@ -15,6 +16,7 @@ int main(int, char **) {
                 socket->socket_fd_, socket->next_rcv_valid_index_, rx_time);
 
     const std::string reply = "TCPServer received msg:" + std::string(socket->inbound_data_.data(), socket->next_rcv_valid_index_);
+    // Reset the receive buffer before replying so the next poll starts with an empty message.
     socket->next_rcv_valid_index_ = 0;
 
     socket->send(reply.data(), reply.length());

@@ -1,6 +1,7 @@
 #include "thread_utils.h"
 #include "lf_queue.h"
 
+// Demonstrates the queue's single-producer/single-consumer contract with one thread per role.
 struct MyStruct {
   int d_[3];
 };

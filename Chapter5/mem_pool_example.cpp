@@ -1,5 +1,6 @@
 #include "mem_pool.h"
 
+// Demonstrates construction, reuse, and explicit release of pooled objects.
 struct MyStruct {
   int d_[3];
 };

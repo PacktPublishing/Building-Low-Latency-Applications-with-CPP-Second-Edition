@@ -10,6 +10,8 @@
 #include "macros.h"
 
 namespace Common {
+  /// Fixed-capacity pool that constructs objects in-place and reuses freed slots.
+  /// The pool owns every live object and destroys any remaining objects on teardown.
   template<typename T>
   class MemPool final {
   public:
@@ -29,6 +31,7 @@ namespace Common {
         throw std::bad_alloc{};
       }
 
+      // Start at the next candidate slot (the latest freed slot, when available) and scan circularly.
       for (std::size_t offset = 0; offset < store_.size(); ++offset) {
         const auto index = (next_free_index_ + offset) % store_.size();
         auto& block = store_[index];

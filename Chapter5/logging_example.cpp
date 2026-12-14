@@ -1,5 +1,6 @@
 #include "logging.h"
 
+// Exercises Logger's formatting support with primitive and string argument types.
 int main(int, char **) {
   using namespace Common;
 
